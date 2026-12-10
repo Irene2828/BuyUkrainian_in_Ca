@@ -31,6 +31,7 @@ const getProvinceAbbreviation = (province: string) => {
 
 function NewlyAddedStores() {
   const { t } = useI18n();
+  const [showAll, setShowAll] = useState(false);
   const { data: stores = [], isLoading } = useQuery({
     queryKey: ["stores"],
     queryFn: getApprovedStores,
@@ -75,12 +76,11 @@ function NewlyAddedStores() {
               </span>
             </div>
             <button
-              onClick={() => {
-                (document.querySelector('.map-column-wrapper') || document.querySelector('.passport-map-container'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              }}
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
               className="text-[11px] font-medium text-slate-400 hover:text-[#0057B7] transition-colors flex items-center gap-1.5 tracking-[0.06em] font-sans uppercase"
             >
-              View all <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/header-link:translate-x-1" />
+              {showAll ? "Show less" : "View all"} <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/header-link:translate-x-1" />
             </button>
           </div>
         </div>
@@ -89,7 +89,7 @@ function NewlyAddedStores() {
       <div className="content-width">
         <div className="min-[1280px]:max-[1669px]:px-[clamp(72px,5vw,92px)] min-[1670px]:px-[clamp(52px,3.6vw,72px)] w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-x-8 gap-y-10 items-start ml-[1.3px]">
-          {newlyAdded.slice(0, 4).map((store) => (
+          {(showAll ? stores : newlyAdded.slice(0, 4)).map((store) => (
             <div
               key={store.id}
               className="relative group cursor-pointer"
